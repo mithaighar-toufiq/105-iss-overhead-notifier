@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#105 ISS Overhead Notifier</title><link rel="stylesheet" href="style.css"></head><body>
+<header><svg width="50" height="50" viewBox="0 0 50 50"><rect x="3" y="20" width="13" height="10" fill="#2b4acb"/><rect x="34" y="20" width="13" height="10" fill="#2b4acb"/><rect x="19" y="22" width="12" height="6" rx="3" fill="#d6e4ff"/><line x1="25" y1="22" x2="25" y2="12" stroke="#d6e4ff" stroke-width="2"/><circle cx="25" cy="10" r="3" fill="#ffd34d"/><circle cx="10" cy="8" r="1.6" fill="#fff"/><circle cx="42" cy="40" r="1.6" fill="#fff"/></svg>
+<div><div class="tag">#105 &middot; Intermediate</div><h1>ISS Overhead Notifier</h1></div><span class="badge">SIMULATION</span></header>
+<main>
+<section class="card"><h2>Your location</h2>
+<label>Preset city</label><select id="city"><option value="">Custom coordinates…</option>
+<option value="14.68,77.60">Tadipatri, India</option><option value="12.97,77.59">Bengaluru, India</option>
+<option value="28.61,77.21">Delhi, India</option><option value="51.51,-0.13">London, UK</option>
+<option value="40.71,-74.01">New York, USA</option><option value="-33.87,151.21">Sydney, Australia</option></select>
+<div class="row"><div><label>Latitude (-90 to 90)</label><input id="lat" type="number" step="0.01" placeholder="14.68"></div>
+<div><label>Longitude (-180 to 180)</label><input id="lon" type="number" step="0.01" placeholder="77.60"></div></div>
+<label>Notify me (simulated) this many minutes before a pass</label>
+<input id="lead" type="number" min="0" max="120" value="10">
+<p class="err" id="err"></p><button id="calcBtn">Predict passes (simulation)</button>
+<div class="big" id="countdown">--:--:--</div><p style="text-align:center" id="nextInfo">Set a location and predict to start the countdown.</p>
+<canvas id="map" width="480" height="240"></canvas>
+<p class="empty">Map: simulated ISS ground track (sine orbit model). Not real tracking.</p></section>
+<section class="card"><h2>Upcoming simulated passes</h2><div id="passes"><p class="empty">No prediction yet.</p></div>
+<h2 style="margin-top:18px">Notification log (simulated)</h2><div id="log"><p class="empty">No notifications yet. They appear here when a simulated pass enters your lead window.</p></div>
+<button id="clearBtn" class="ghost">Clear saved location &amp; log</button></section>
+</main><footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script></body></html>
